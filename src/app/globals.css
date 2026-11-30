@@ -220,7 +220,7 @@ html {
 }
 @media (min-width: 1024px) {
   .tab-capsule {
-    transform: translateY(calc(var(--tab-i, 0) * 100%));
+    transform: translateY(calc(var(--tab-raw, 0) * 100%));
   }
 }
 
