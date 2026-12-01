@@ -4,6 +4,8 @@
 
 **Saiba quanto falta para o teto do seu MEI, antes de estourar.**
 
+**[Abrir o app](https://teto-omega.vercel.app)** · **[Site de apresentação](https://teto-site-psi.vercel.app)**
+
 Muitos MEIs não somam o que faturam e só descobrem tarde que passaram do limite
 anual, quando o imposto já é retroativo. O Teto lê notas e extratos, organiza a
 receita, mostra quanto falta para o limite, projeta quando ele será ultrapassado
