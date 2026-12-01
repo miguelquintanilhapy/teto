@@ -1,3 +1,5 @@
+<img alt="Teto: quanto falta para o teto. Controle do limite anual do MEI." src="docs/img/banner-escuro.jpg">
+
 # Teto
 
 **Saiba quanto falta para o teto do seu MEI, antes de estourar.**
