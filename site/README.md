@@ -57,9 +57,9 @@ scripts/          capturar-telas.mjs
 ## Atualizar as capturas do app
 
 ```bash
-npm run capturas                       # usa https://teto-omega.vercel.app
+npm run capturas                       # usa https://tetobr.vercel.app
 npm run capturas -- http://localhost:3000
-npm run capturas -- https://teto-omega.vercel.app historico-claro   # só as telas com esses nomes
+npm run capturas -- https://tetobr.vercel.app historico-claro   # só as telas com esses nomes
 ```
 
 O script abre o Edge ou o Chrome instalado, emula um iPhone (390 × 844 a 3x) e grava WebP **sem perda** em

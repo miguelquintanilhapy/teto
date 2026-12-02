@@ -13,7 +13,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const APP = process.argv[2] ?? "https://teto-omega.vercel.app";
+const APP = process.argv[2] ?? "https://tetobr.vercel.app";
 // Opcional: só as telas com esses nomes, separados por vírgula (npm run capturas -- <url> historico-claro).
 const ONLY = process.argv[3]?.split(",");
 
