@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Inter_Tight } from "next/font/google";
 import { Providers } from "@/components/providers";
+import { dadosEstruturados, serializarJsonLd } from "@/lib/dados-estruturados";
 import { SITE_DESCRIPTION } from "@/lib/links";
 import "./globals.css";
 
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip" href="#conteudo">
           Pular para o conteúdo
         </a>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializarJsonLd(dadosEstruturados()) }} />
         <Providers>{children}</Providers>
       </body>
     </html>
