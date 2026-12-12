@@ -67,3 +67,42 @@ Duas colunas:
 
 Atualizar o slide 3, passo 3 ("Acompanhe e simule"), para: "Antes de aceitar uma venda grande, o Teto diz se
 cabe; a IA explica em uma frase e o código confere cada número."
+
+## Como prender a atenção (pesquisa aplicada ao Teto)
+
+O que as referências repetem (YC Demo Day, Kevin Hale sobre design de slides, guias de jurados de hackathon):
+
+1. **Uma ideia por slide**, legível de longe: título grande, pouco texto, uma imagem. Menos slides, mais claros.
+2. **Abrir com uma dor concreta** (uma pessoa, um momento), não com o produto.
+3. **Um número forte** vale mais que uma lista de números.
+4. **A demo é o clímax**, e mostra só o caminho feliz, que não pode falhar.
+5. **Por que agora** curto e afiado.
+6. **Simples ganha de sofisticado**: o jurado precisa entender na primeira vez.
+7. **Fechar voltando à abertura** (a história termina) e dizer o pedido.
+
+Um cuidado nosso: o deck também é lido **por IA, sem ninguém explicando** (Gemini + Nemotron). Por isso cada
+título é uma **frase completa que se sustenta sozinha** ("A Marta passou do limite sem saber"), e não uma palavra
+("Problema"). Assim o slide funciona no palco (pouco texto) e na leitura (o título carrega a mensagem).
+
+### Aplicado ao nosso deck
+
+| # | Slide | O que muda | Por quê |
+|---|---|---|---|
+| 1 | **Gancho: um número só** | Fundo preto, só isto: **"R$ 1."** Embaixo, pequeno: "Em 2026, um real acima de R$ 97.200 e o MEI deixa de ser MEI desde 1º de janeiro. Com o imposto do ano inteiro recalculado." Depois vem a capa (ou a capa entra no slide 2) | Um número estranho prende; a regra dos 20% vira algo que dá medo em um segundo |
+| 2 | **Problema: a Marta** (o que já existe) | Título: "A Marta comemorou a maior venda do ano. E perdeu o MEI." Trocar o parágrafo por uma linha do tempo: jan → out, a sala enchendo, a encomenda de outubro passando do pontilhado | História com rosto + imagem que mostra o estouro, em vez de explicar |
+| 3 | **Pergunta para a plateia** (novo, sem texto além dela) | "Quanto você faturou este ano? Exato, até o real?" | A plateia sente a dor; quase ninguém sabe responder |
+| 4 | **Solução** (o slide 3 de hoje) | Título: "O Teto soma, mostra quanto ainda cabe e avisa antes." Manter os 3 passos, mais curtos | Uma frase que diz o que é |
+| 5 | **Demo (o clímax)** | Slide de passagem: "Chegou uma encomenda de R$ 12.000. A Marta aceita?" Depois, no app: Simular → R$ 12.000 → "passa do limite em R$ X" (e, se estiver no ar, o "Posso aceitar?" com a frase conferida) | O momento de impacto, ao vivo, num caminho que não falha |
+| 6 | **Diferencial** (o slide 5 de hoje) | Manter "A IA só lê. Quem decide é o código." Cortar os bullets para 2 | Já é o melhor título do deck |
+| 7 | **Qualidade** (o slide 6 de hoje) | Só 3 números grandes: 0 erros silenciosos, 26 de 26 notas, 485 testes. O resto vai para o rodapé | Seis cartões competem entre si |
+| 8 | **Por que agora** (o slide 7) | Título: "O limite muda todo ano, e quem abre no meio do ano tem outro." Manter a tabela | Já está afiado |
+| 9 | **Mercado** (novo, ver acima) | Um número só, grande: "12,5 milhões de MEIs", com a fonte | Um número forte |
+| 10 | **Modelo e concorrência** (novo, ver acima) | Manter as duas colunas, com frases curtas | |
+| 11 | **Honestidade** (o slide 8) | Manter: é raro e gera confiança. Pode virar só "Limites conhecidos" | |
+| 12 | **Fecho: volta à Marta + pedido** | "Com o Teto, a Marta soube em setembro: ainda cabiam R$ X. Ela aceitou a encomenda em duas partes." Embaixo, o pedido e os links. Equipe junto | A história termina; o pedido fica na memória |
+
+Regras visuais (já seguidas no deck atual; manter): fundo escuro, laranja só no que importa, telas reais com
+"dados fictícios" no rodapé, nada de texto menor que dá para ler da última fila.
+
+Números do gancho: R$ 81.000 de limite em 2026 e tolerância de 20% (R$ 97.200), conforme `docs/mei-rules.md` e a
+LC 123/2006. O "R$ X" da demo e do fecho sai da tela de verdade no dia, não se inventa.
