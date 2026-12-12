@@ -34,4 +34,9 @@ export const FAQ: ReadonlyArray<Pergunta> = [
     resposta:
       "Esta versão é uma demonstração do Hack Brasil 2026: abre direto, sem login, com dados fictícios, e as rotas que gravam têm limite de uso. Para uso real, o primeiro passo seria autenticação. O código é aberto, com licença MIT.",
   },
+  {
+    pergunta: "O Teto funciona no celular?",
+    resposta:
+      "Sim. O Teto abre no navegador do celular, sem baixar nada da loja, e pode ser colocado na tela inicial como um app. Funciona também no computador, em tema claro ou escuro, com a opção de ocultar os valores para abrir em público.",
+  },
 ];
