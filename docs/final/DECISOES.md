@@ -1,0 +1,9 @@
+- 09:49 | modo real | hoje é 12/12/2026
+- 09:49 | início atrasado (09:48) | finalistas apertadas; prazo 9h45 estourado, mirar escolha até ~10h10
+- 10:17 | enunciado: evoluir o Teto, avaliação automática do site (Firecrawl+Gemini), do código (Devin) e do deck (Gemini+Nemotron) | slides da abertura
+- 10:20 | modo Teto confirmado pelo time ("Sim, liberou") | slide 5/11: continuem o mesmo projeto
+- 10:20 | Mateus é o A (notebook 1) | resposta do time
+- 10:20 | link do painel: recomendação = site de apresentação com o app a 1 clique (a confirmar no /desafio) | Firecrawl/Gemini medem texto, SEO e clareza
+- 10:29 | organizador confirmou: o repositório pode ter o app e o site juntos, com redirecionamento na web entre os dois | ambiguidades 1 e 2 resolvidas
+- 10:37 | tag final-antes (aa505ae) e branch feat/mateus-final-melhorias criadas | parte T do /montar
+- 10:37 | ordem do dia: primeiro os avaliadores (SEO/GEO do site, segurança das rotas, README, deck); diferencial Pix + limite com limite de 1h30 e corte às 12h15 | sugestão do A, pendente de confirmação
