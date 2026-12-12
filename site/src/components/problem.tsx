@@ -134,7 +134,7 @@ function Step({ index, onActive, active }: { index: number; onActive: (i: number
   const { kicker, title, body, aside, icon: StepIcon, tone } = STEPS[index];
   return (
     <div ref={ref} className="flex min-h-[62svh] items-center lg:min-h-[78svh]">
-      <div className={`transition-opacity duration-500 ${active ? "lg:opacity-100" : "lg:opacity-30"}`}>
+      <div className={`transition-opacity duration-500 ${active ? "lg:opacity-100" : "lg:opacity-80"}`}>
         <p className={`eyebrow flex items-center gap-2 ${tone}`}>
           <StepIcon size={18} weight="fill" aria-hidden="true" />
           {kicker}
