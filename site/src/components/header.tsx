@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useMotionValueEvent, useScroll } from "motion/react";
+import { useMotionValueEvent, useScroll } from "motion/react";
 import { Logo } from "./logo";
 import { SECTIONS } from "@/lib/links";
 
@@ -47,10 +47,7 @@ export function Header() {
   const glass = light ? "border-line-light bg-paper/78 text-graphite" : "border-line-dark bg-ink/72 text-snow";
 
   return (
-    <motion.header
-      initial={{ opacity: 0, y: -8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+    <header
       className={`fixed inset-x-0 top-0 z-50 border-b pt-[env(safe-area-inset-top)] transition-[background-color,border-color,color] duration-500 ${
         solid ? `${glass} backdrop-blur-xl backdrop-saturate-150` : "border-transparent bg-transparent text-snow"
       }`}
@@ -84,6 +81,6 @@ export function Header() {
           })}
         </ul>
       </nav>
-    </motion.header>
+    </header>
   );
 }

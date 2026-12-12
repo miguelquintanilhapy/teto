@@ -8,20 +8,9 @@ import { APP_URL } from "@/lib/links";
 import { EASE, fadeUp } from "@/lib/motion";
 import painel from "@/assets/telas/painel-escuro.webp";
 
-/** Linha de título que sobe de dentro de uma máscara. */
-function Line({ children, delay }: { children: React.ReactNode; delay: number }) {
-  return (
-    <span className="block overflow-hidden pb-[0.08em]">
-      <motion.span
-        className="block"
-        initial={{ y: "105%" }}
-        animate={{ y: "0%" }}
-        transition={{ delay, duration: 1, ease: EASE }}
-      >
-        {children}
-      </motion.span>
-    </span>
-  );
+/** Linha de título: cada linha num bloco, legível já no HTML do servidor. */
+function Line({ children }: { children: React.ReactNode }) {
+  return <span className="block pb-[0.08em]">{children}</span>;
 }
 
 /**
@@ -63,8 +52,8 @@ export function Hero() {
         </motion.p>
         <h1 id="hero-titulo" className="display mt-5 text-snow text-[clamp(3.25rem,1.4rem+8.2vw,8.75rem)]">
           <span className="sr-only">Teto, o controle do limite anual do MEI. </span>
-          <Line delay={0.2}>Quanto falta </Line>
-          <Line delay={0.32}>
+          <Line>Quanto falta </Line>
+          <Line>
             <span className="text-mute-dark">para o</span> teto.
           </Line>
         </h1>
@@ -92,8 +81,8 @@ export function Hero() {
           className="relative left-1/2 -mb-[5%] block w-[138%] max-w-none -translate-x-1/2"
         />
         <motion.div
-          initial={{ opacity: 0, y: 80 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 80 }}
+          animate={{ y: 0 }}
           transition={{ delay: 0.45, duration: 1.3, ease: EASE }}
         >
           <Phone

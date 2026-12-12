@@ -6,7 +6,8 @@ import { EASE } from "@/lib/motion";
 const TAGS = { div: motion.div, p: motion.p, h2: motion.h2, h3: motion.h3, li: motion.li, figure: motion.figure } as const;
 
 /**
- * Entra uma vez, quando chega perto do meio da tela: sobe um pouco e aparece.
+ * Entra uma vez, quando chega perto do meio da tela: sobe um pouco. Nunca começa invisível,
+ * para que o texto apareça mesmo para quem lê a página sem rodar JavaScript (buscadores e IAs).
  * Com "reduzir movimento", o MotionConfig tira o deslocamento e deixa só o fundido.
  */
 export function Reveal({
@@ -29,8 +30,8 @@ export function Reveal({
     <Tag
       id={id}
       className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ y }}
+      whileInView={{ y: 0 }}
       viewport={{ once: true, margin: "0px 0px -12% 0px" }}
       transition={{ duration: 0.95, delay, ease: EASE }}
     >
