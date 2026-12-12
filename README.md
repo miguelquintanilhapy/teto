@@ -25,6 +25,15 @@ O site leva ao app com um clique, e o app leva ao site pelo link "Sobre o Teto" 
 na Vercel, publicado a partir da `main` deste repositório. **Para rodar o app**, veja
 [Configuração passo a passo](#configuração-passo-a-passo): são seis passos, do Node ao `npm run dev`. Para rodar o site: `cd site && npm ci && npm run dev` (porta 3100).
 
+**O que precisa de variável de ambiente, e o que não precisa:**
+
+| Para | Precisa do `.env.local`? |
+|---|---|
+| Ver o app funcionando | Não: use o link acima, já configurado na Vercel |
+| `npm run check` (lint, tipos e os testes) e `npm run eval -- --no-write` | Não: rodam sem chave, sem banco e sem rede |
+| O site (`site/`) | Não |
+| `npm run dev` / `npm run build` do app | Sim: o app valida tudo na subida (`src/server/env.ts`) e, se faltar algo, para listando cada variável. O modelo está em [`.env.example`](.env.example), e cada uma é explicada no passo 3 |
+
 ## O que faz
 
 - Lê foto ou PDF de notas, recibos e comprovantes de Pix com IA, e **você confere** antes de qualquer valor entrar no limite.

@@ -22,9 +22,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Teto: controle do limite anual do MEI, antes de estourar",
   description: SITE_DESCRIPTION,
-  alternates: { canonical: `${SITE_PUBLIC_URL}/` },
+  alternates: { canonical: SITE_PUBLIC_URL },
   openGraph: {
-    url: `${SITE_PUBLIC_URL}/`,
+    url: SITE_PUBLIC_URL,
     siteName: "Teto",
     title: "Teto: controle do limite anual do MEI, antes de estourar",
     description: "Saiba quanto falta para o limite do seu MEI, antes de estourar.",

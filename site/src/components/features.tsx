@@ -172,12 +172,13 @@ export function Features() {
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.div
                     key={chapter.id}
+                    aria-hidden="true"
                     initial={{ opacity: 0, y: 28, scale: 0.97 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -20, scale: 0.98 }}
                     transition={{ duration: 0.6, ease: EASE }}
                   >
-                    <Phone src={chapter.shot} screen={chapter.screen} alt={chapter.alt} className="drop-shadow-[0_50px_70px_rgb(0_0_0/0.25)]" />
+                    <Phone src={chapter.shot} screen={chapter.screen} alt="" className="drop-shadow-[0_50px_70px_rgb(0_0_0/0.25)]" />
                   </motion.div>
                 </AnimatePresence>
                 {/* onde estamos: um ponto por capítulo */}

@@ -15,14 +15,14 @@ export function Faq() {
         <Reveal as="h2" id="perguntas-titulo" className="display mt-5 max-w-[17ch] text-[clamp(2.75rem,1.6rem+5vw,6rem)] text-snow">
           O que quase todo MEI pergunta.
         </Reveal>
-        <dl className="mt-14 grid gap-px overflow-hidden rounded-[2rem] bg-line-dark lg:mt-20 lg:grid-cols-2">
+        <div className="mt-14 grid gap-px overflow-hidden rounded-[2rem] bg-line-dark lg:mt-20 lg:grid-cols-2">
           {FAQ.map(({ pergunta, resposta }, i) => (
             <Reveal key={pergunta} delay={i * 0.05} className="bg-ink-2 p-8 sm:p-10 lg:[&:last-child:nth-child(odd)]:col-span-2">
-              <dt className="text-[1.375rem] font-semibold leading-tight tracking-[-0.025em] text-snow">{pergunta}</dt>
-              <dd className="mt-4 text-[1.0625rem] leading-relaxed text-mute-dark">{resposta}</dd>
+              <h3 className="text-[1.375rem] font-semibold leading-tight tracking-[-0.025em] text-snow">{pergunta}</h3>
+              <p className="mt-4 text-[1.0625rem] leading-relaxed text-mute-dark">{resposta}</p>
             </Reveal>
           ))}
-        </dl>
+        </div>
       </div>
     </section>
   );

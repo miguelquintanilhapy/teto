@@ -13,7 +13,7 @@ export function GET(): Response {
 ## Links
 
 - [App (demonstração, sem login, dados fictícios)](${APP_URL}): o painel, o simulador "e se eu aceitar uma venda de R$ X?", o histórico e o relatório do ano.
-- [Site de apresentação](${SITE_PUBLIC_URL}/): o que o Teto faz, para quem e como usar.
+- [Site de apresentação](${SITE_PUBLIC_URL}): o que o Teto faz, para quem e como usar.
 - [Código-fonte (licença MIT)](${REPO_URL}): o app em \`src/\`, o site em \`site/\`.
 
 ## Perguntas frequentes
