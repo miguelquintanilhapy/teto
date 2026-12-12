@@ -9,5 +9,5 @@
 - 10:37 | ordem do dia: primeiro os avaliadores (SEO/GEO do site, segurança das rotas, README, deck); diferencial Pix + limite com limite de 1h30 e corte às 12h15 | sugestão do A, pendente de confirmação
 - 10:57 | PR #35 já mergeado na main (10:48, só docs); branch alinhada com a main e continua; PR novo em rascunho quando houver código | /plano, Modo Teto
 - 10:57 | papéis: A Mateus, B Guilherme, C Miguel | resposta do time
-- 10:57 | diferencial trocado de Pix + limite para "Posso aceitar esta venda?\" (veredito do código + frase do Gemini com guarda de números + fallback); Pix vira reserva | Pix repete o que o Simular já faz, sem confirmação de pagamento e sem QR testável no palco com chave fictícia
+- 10:57 | diferencial trocado de Pix + limite para "Posso aceitar esta venda?" (veredito do código + frase do Gemini com guarda de números + fallback); Pix vira reserva | Pix repete o que o Simular já faz, sem confirmação de pagamento e sem QR testável no palco com chave fictícia
 - 10:57 | ordem: polir os avaliadores até 11h15, envio 1, decidir a funcionalidade às 11h20, corte 12h15 | confirmado por Mateus
