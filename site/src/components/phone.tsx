@@ -5,8 +5,9 @@ import Image, { type StaticImageData } from "next/image";
  * o app já deixa 47 pt livres no alto, onde fica a câmera, e 34 pt embaixo, onde fica o traço de início.
  * As medidas são em `cqw` (largura da tela), para crescer e encolher junto com a captura.
  *
- * As imagens são WebP sem perda, em 3x: o site as serve como estão (`unoptimized`), sem recomprimir,
- * para o texto miúdo das telas ficar nítido.
+ * As imagens são WebP em 3x: o site as serve como estão (`unoptimized`), sem recomprimir, para o texto miúdo
+ * das telas ficar nítido. Quase todas são sem perda; as duas do Painel (as mais pesadas, uma delas no topo) foram
+ * regravadas com perda em qualidade 92, que cortou o peso pela metade sem diferença visível no texto.
  */
 /**
  * Moldura de celular desenhada em CSS para as capturas reais do app.
