@@ -13,3 +13,4 @@
 - 10:57 | ordem: polir os avaliadores até 11h15, envio 1, decidir a funcionalidade às 11h20, corte 12h15 | confirmado por Mateus
 - 11:40 | link do site no painel passa a ser https://teto-site-miguel-4144.vercel.app (projeto ligado ao GitHub, publica a cada merge); o teto-site-psi era um deploy manual de 14 dias atrás, fora do repositório; nome melhor depois | Devin penaliza link ao vivo diferente do código; canonical apontava para a versão velha
 - 11:59 | site passa a ser https://tetobr-site.vercel.app (mesmo projeto e deploy, nome sem o da conta) | nome padrão, mais claro para o júri e para os avaliadores
+- 12:43 | envio 1 (12:13, pelo Guilherme): nota 7,80 (site 9,20, repositório 9,50, slides 4,69) | os slides são o gargalo: deck refeito com evidência do problema (570 mil MEIs desenquadrados em 2024), TAM/SAM/SOM, preço, canal, equipe e metas do piloto; site sem texto escondido no HTML inicial
