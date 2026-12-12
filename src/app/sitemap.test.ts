@@ -9,11 +9,11 @@ describe("sitemap e robots do app", () => {
     for (const { url } of sitemap()) expect(url.startsWith(`${APP_URL}/`) || url === `${APP_URL}/`).toBe(true);
   });
 
-  it("não lista tela que o robots proíbe", () => {
+  it("não lista nenhuma tela que o robots proíbe", () => {
     const regras = robots().rules;
     const proibidos = (Array.isArray(regras) ? regras : [regras]).flatMap((r) => r.disallow ?? []);
     for (const caminho of TELAS_PUBLICAS) {
-      expect(proibidos.some((p) => caminho !== "/" && caminho.startsWith(p))).toBe(false);
+      expect(proibidos.some((p) => caminho.startsWith(p)), `${caminho} está proibida no robots`).toBe(false);
     }
   });
 

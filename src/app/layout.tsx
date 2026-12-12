@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Inter } from "next/font/google";
 import { NavMemory } from "@/components/nav/nav-memory";
 import { PREFS_SCRIPT } from "@/lib/prefs";
+import { APP_URL } from "./sitemap";
 import "./globals.css";
 
 const inter = Inter({
@@ -30,8 +31,18 @@ const STARTUP_IMAGES = [
 ];
 
 export const metadata: Metadata = {
+  metadataBase: new URL(APP_URL),
   title: "Teto: controle do limite do MEI",
   description: "Acompanhe seu faturamento, antecipe o estouro do limite do MEI e saiba quanto isso custa.",
+  applicationName: "Teto",
+  alternates: { canonical: "/" },
+  openGraph: {
+    siteName: "Teto",
+    title: "Teto: controle do limite anual do MEI",
+    description: "Saiba quanto falta para o limite do seu MEI, antes de estourar. Demonstração com dados fictícios.",
+    locale: "pt_BR",
+    type: "website",
+  },
   appleWebApp: { capable: true, title: "Teto", statusBarStyle: "black-translucent", startupImage: STARTUP_IMAGES },
 };
 
