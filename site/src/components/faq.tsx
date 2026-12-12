@@ -17,7 +17,7 @@ export function Faq() {
         </Reveal>
         <dl className="mt-14 grid gap-px overflow-hidden rounded-[2rem] bg-line-dark lg:mt-20 lg:grid-cols-2">
           {FAQ.map(({ pergunta, resposta }, i) => (
-            <Reveal key={pergunta} delay={i * 0.05} className="bg-ink-2 p-8 sm:p-10">
+            <Reveal key={pergunta} delay={i * 0.05} className="bg-ink-2 p-8 sm:p-10 lg:[&:last-child:nth-child(odd)]:col-span-2">
               <dt className="text-[1.375rem] font-semibold leading-tight tracking-[-0.025em] text-snow">{pergunta}</dt>
               <dd className="mt-4 text-[1.0625rem] leading-relaxed text-mute-dark">{resposta}</dd>
             </Reveal>
