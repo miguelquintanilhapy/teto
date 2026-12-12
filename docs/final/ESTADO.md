@@ -4,7 +4,7 @@
 - Modo: real
 - Diferença do relógio: 0 minutos
 - Repositório: https://github.com/miguelquintanilhapy/teto (público)
-- Deploy: app https://tetobr.vercel.app · site https://teto-site-psi.vercel.app (Link do painel)
+- Deploy: app https://tetobr.vercel.app · site https://teto-site-miguel-4144.vercel.app (Link do painel)
 - Preview: a do PR da branch feat/mateus-final-melhorias
 
 ## Tarefas
