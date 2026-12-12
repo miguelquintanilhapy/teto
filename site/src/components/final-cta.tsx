@@ -24,7 +24,7 @@ export function FinalCta() {
           <Roof className="block w-full" delay={0.1} trigger="view" />
         </div>
         <Reveal as="h2" id="comecar-titulo" className="display mt-10 text-[clamp(2.75rem,1.4rem+5.6vw,6.5rem)] text-snow">
-          Seu faturamento sob controle.
+          Seu faturamento sob controle.{" "}
           <span className="block text-mute-dark">Seu MEI sem surpresas.</span>
         </Reveal>
         <Reveal as="p" delay={0.1} className="lead mt-8 max-w-[34rem] text-mute-dark">

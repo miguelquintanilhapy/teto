@@ -1,6 +1,7 @@
 import { About } from "@/components/about";
 import { AiExplainer } from "@/components/ai-explainer";
 import { Audience } from "@/components/audience";
+import { Evidence } from "@/components/evidence";
 import { Faq } from "@/components/faq";
 import { Features } from "@/components/features";
 import { FinalCta } from "@/components/final-cta";
@@ -24,6 +25,7 @@ export default function Home() {
         <HowItWorks />
         <Audience />
         <About />
+        <Evidence />
         <Faq />
         <FinalCta />
       </main>

@@ -62,7 +62,8 @@ export function Hero() {
           Para o microempreendedor individual
         </motion.p>
         <h1 id="hero-titulo" className="display mt-5 text-snow text-[clamp(3.25rem,1.4rem+8.2vw,8.75rem)]">
-          <Line delay={0.2}>Quanto falta</Line>
+          <span className="sr-only">Teto, o controle do limite anual do MEI. </span>
+          <Line delay={0.2}>Quanto falta </Line>
           <Line delay={0.32}>
             <span className="text-mute-dark">para o</span> teto.
           </Line>

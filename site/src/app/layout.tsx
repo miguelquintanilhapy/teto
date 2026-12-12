@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Inter_Tight } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { dadosEstruturados, serializarJsonLd } from "@/lib/dados-estruturados";
-import { SITE_DESCRIPTION } from "@/lib/links";
+import { SITE_DESCRIPTION, SITE_PUBLIC_URL } from "@/lib/links";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
@@ -20,10 +20,13 @@ const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Teto · o limite do MEI, à vista",
+  title: "Teto: controle do limite anual do MEI, antes de estourar",
   description: SITE_DESCRIPTION,
+  alternates: { canonical: `${SITE_PUBLIC_URL}/` },
   openGraph: {
-    title: "Teto · o limite do MEI, à vista",
+    url: `${SITE_PUBLIC_URL}/`,
+    siteName: "Teto",
+    title: "Teto: controle do limite anual do MEI, antes de estourar",
     description: "Saiba quanto falta para o limite do seu MEI, antes de estourar.",
     locale: "pt_BR",
     type: "website",
