@@ -62,14 +62,16 @@ export function Hero() {
           Para o microempreendedor individual
         </motion.p>
         <h1 id="hero-titulo" className="display mt-5 text-snow text-[clamp(3.25rem,1.4rem+8.2vw,8.75rem)]">
-          <Line delay={0.2}>Quanto falta</Line>
+          <span className="sr-only">Teto, o controle do limite anual do MEI. </span>
+          <Line delay={0.2}>Quanto falta </Line>
           <Line delay={0.32}>
             <span className="text-mute-dark">para o</span> teto.
           </Line>
         </h1>
-        <motion.p {...fadeUp(0.55)} className="lead mt-7 max-w-[34rem] text-mute-dark">
+        {/* Sem animação de entrada: é o maior texto do topo (o LCP) e aparece já na primeira pintura, sem esperar o JS. */}
+        <p className="lead mt-7 max-w-[34rem] text-mute-dark">
           O Teto soma o que o seu MEI fatura, mostra quanto ainda cabe no limite do ano e avisa antes de você passar dele.
-        </motion.p>
+        </p>
         <motion.div {...fadeUp(0.7)} className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
           <a href={APP_URL} className="btn btn-primary">
             Abrir o Teto

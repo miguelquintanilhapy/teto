@@ -14,6 +14,17 @@ Projeto do **Hack Brasil 2026**, trilha **Pagamentos & finanças**.
 > Todos os dados de demonstração são sintéticos. O Teto não substitui um contador:
 > valores de custo são **estimativas**. Veja [docs/mei-rules.md](docs/mei-rules.md).
 
+## Onde está no ar
+
+| O que | Endereço | Código |
+|---|---|---|
+| **O app** (o Teto de verdade: painel, simulador, histórico, relatório) | https://tetobr.vercel.app | `src/` (Next.js, raiz do repositório) |
+| **O site de apresentação** (o que é, para quem, como usar, perguntas frequentes) | https://teto-site-psi.vercel.app | `site/` (projeto Next à parte; ver [site/README.md](site/README.md)) |
+
+O site leva ao app com um clique, e o app leva ao site pelo link "Sobre o Teto" na aba Mais. Cada um é um projeto
+na Vercel, publicado a partir da `main` deste repositório. **Para rodar o app**, veja
+[Configuração passo a passo](#configuração-passo-a-passo): são seis passos, do Node ao `npm run dev`. Para rodar o site: `cd site && npm ci && npm run dev` (porta 3100).
+
 ## O que faz
 
 - Lê foto ou PDF de notas, recibos e comprovantes de Pix com IA, e **você confere** antes de qualquer valor entrar no limite.
@@ -341,6 +352,28 @@ A resposta é `sent` (saiu), `failed` (o Resend recusou; o alerta volta para a f
 | O endereço da Vercel pede login | *Vercel Authentication* ligada no projeto | Settings → Deployment Protection → desligar, para o link ser público |
 | `eval` diz "sem gravação" | O prompt mudou e as gravações antigas deixaram de valer | `npm run eval:record` (usa a cota gratuita) |
 | Notas do `fixtures:generate` com fonte diferente | O gerador usa fontes do sistema (Arial, Courier New, Segoe Script) | Só para regenerar. As imagens já estão no repositório |
+
+## Segurança e modelo de ameaça
+
+O Teto é uma **demonstração sem login**, com um perfil e dados fictícios. Quem tem o endereço consegue chamar as
+rotas; as defesas abaixo limitam o estrago, e **nenhuma substitui autenticação** quando houver dados reais. O
+detalhe, com o que um estranho consegue fazer e o que falta, está em [docs/SEGURANCA.md](docs/SEGURANCA.md).
+
+| Ameaça | Defesa no código |
+|---|---|
+| Abuso das rotas que gravam (`POST`/`PATCH /api/transactions`, `PUT /api/profile`) | Limite de 30 pedidos por minuto por IP, resposta `429` com `Retry-After` (`src/server/http/rate-limit.ts`, com teste); por instância serverless, não é um limite global |
+| Abuso do upload (gasta IA e armazenamento) | 30 documentos novos a cada 10 min, cota diária global, 4 MB, tipo conferido pelos bytes, armazenamento privado |
+| Pedido forjado de outro site (CSRF) | `Origin` de outro site nas rotas que gravam dá `403` |
+| Corpo malicioso ou campo extra | Zod `.strict()` em todos os corpos, tamanho conferido de verdade, UUID, valores em centavos com teto |
+| Disparar o cron de alertas | `Authorization: Bearer <CRON_SECRET>`, comparação em tempo constante |
+| A IA decidir o que não deve | A IA só lê os campos; o código decide receita ou despesa, limite, risco e avisos, e nada entra no limite sem a confirmação do usuário |
+| Vazar dado pessoal | CPF/CNPJ da outra parte, chave de acesso e e-mail saem mascarados; só dados fictícios no repositório, nos testes e na demonstração |
+| Vazar segredo | Chaves só no servidor (`.env.local` fora do git, variáveis na Vercel); a CI roda `gitleaks` e `npm audit` |
+| Edição do cadastro por estranhos | `403 edit_disabled` em produção por padrão |
+
+**Risco aceito:** o painel deixa o júri cancelar e corrigir lançamentos, então essas rotas ficam abertas. O pior
+caso é vandalismo dos dados fictícios, que se restauram com `npm run seed:demo`. **O que falta:** autenticação e
+vários MEIs, limite de uso compartilhado entre instâncias e CSP com nonce.
 
 ## Regras de segurança do time
 

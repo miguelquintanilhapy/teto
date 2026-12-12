@@ -41,7 +41,7 @@ export function AiExplainer() {
           Inteligência artificial
         </Reveal>
         <Reveal as="h2" id="ia-titulo" className="display mt-5 text-[clamp(2.75rem,1.6rem+5vw,6rem)]">
-          A IA lê.
+          A IA lê.{" "}
           <span className="block text-mute-light">O código decide.</span>
         </Reveal>
         <Reveal as="p" delay={0.1} className="lead mt-7 max-w-[38rem] text-mute-light">

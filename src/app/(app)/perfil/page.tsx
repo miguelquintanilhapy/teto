@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { Bell, DeviceMobile, FileArrowDown, ListChecks, Palette, PencilSimple, Scales, Sparkle } from "@phosphor-icons/react/dist/ssr";
+import { Bell, DeviceMobile, FileArrowDown, Globe, ListChecks, Palette, PencilSimple, Scales, Sparkle } from "@phosphor-icons/react/dist/ssr";
 import { NoProfile } from "@/components/no-profile";
 import { monthOf, rulesFor, yearOf } from "@/core";
 import { PrivacyToggle } from "@/components/prefs/privacy-toggle";
 import { ThemeControl } from "@/components/prefs/theme-control";
 import { SettingsGroup, SettingsLink, SettingsTile } from "@/components/settings";
 import { formatPercent, formatReais, monthName } from "@/lib/format";
+import { SITE_URL } from "@/lib/links";
 import { getEnv } from "@/server/env";
 import { loadPanelSafe } from "@/server/panel-safe";
 
@@ -111,6 +112,7 @@ async function Conteudo() {
 
       <SettingsGroup title="Sobre" className="lg:col-start-2 lg:row-start-4 lg:mt-0 lg:self-start">
         <SettingsLink href="/ia" icon={Sparkle} title="Como a IA lê suas notas" hint="O que a IA faz e o que fica com você" />
+        <SettingsLink href={SITE_URL} icon={Globe} title="Sobre o Teto" hint="Site de apresentação: para quem é e como usar" />
       </SettingsGroup>
 
       <p className="t-sub mt-6 px-5 text-label-2 lg:col-span-2 lg:mt-0">

@@ -3,10 +3,13 @@ import { getTransactionsDeps } from "@/server/composition";
 import { getEnv } from "@/server/env";
 import { handleSaveProfile } from "@/server/http/profile-handler";
 import { FORBIDDEN_ORIGIN, isSameOrigin } from "@/server/http/origin";
+import { limitWrites } from "@/server/http/rate-limit";
 import { PANEL_TAG } from "@/server/panel-cache";
 
 export async function PUT(request: Request): Promise<Response> {
   if (!isSameOrigin(request)) return FORBIDDEN_ORIGIN();
+  const limited = limitWrites(request);
+  if (limited) return limited;
   let deps;
   try {
     deps = getTransactionsDeps();
