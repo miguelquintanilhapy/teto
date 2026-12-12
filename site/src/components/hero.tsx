@@ -5,7 +5,6 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { Phone } from "./phone";
 import { Roof } from "./roof";
 import { APP_URL } from "@/lib/links";
-import { EASE, fadeUp } from "@/lib/motion";
 import painel from "@/assets/telas/painel-escuro.webp";
 
 /** Linha de título: cada linha num bloco, legível já no HTML do servidor. */
@@ -47,9 +46,9 @@ export function Hero() {
         style={reduce ? undefined : { opacity: copyOpacity, y: copyY }}
         className="mx-auto flex max-w-[60rem] flex-col items-center text-center"
       >
-        <motion.p {...fadeUp(0.1)} className="eyebrow text-warn">
+        <p className="eyebrow text-warn">
           Para o microempreendedor individual
-        </motion.p>
+        </p>
         <h1 id="hero-titulo" className="display mt-5 text-snow text-[clamp(3.25rem,1.4rem+8.2vw,8.75rem)]">
           <span className="sr-only">Teto, o controle do limite anual do MEI. </span>
           <Line>Quanto falta </Line>
@@ -61,7 +60,7 @@ export function Hero() {
         <p className="lead mt-7 max-w-[34rem] text-mute-dark">
           O Teto soma o que o seu MEI fatura, mostra quanto ainda cabe no limite do ano e avisa antes de você passar dele.
         </p>
-        <motion.div {...fadeUp(0.7)} className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
           <a href={APP_URL} className="btn btn-primary">
             Abrir o Teto
           </a>
@@ -71,7 +70,7 @@ export function Hero() {
               <path d="M7 2v9m0 0L3 7m4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </a>
-        </motion.div>
+        </div>
       </motion.div>
 
       <motion.div style={reduce ? undefined : { y: stageY }} className="relative mx-auto mt-16 w-[min(64vw,20.5rem)] sm:mt-20 lg:w-[21.5rem]">
@@ -80,21 +79,17 @@ export function Hero() {
           lift={reduce ? undefined : dotsLift}
           className="relative left-1/2 -mb-[5%] block w-[138%] max-w-none -translate-x-1/2"
         />
-        <motion.div
-          initial={{ y: 80 }}
-          animate={{ y: 0 }}
-          transition={{ delay: 0.45, duration: 1.3, ease: EASE }}
-        >
+        <div>
           <Phone
             src={painel}
             preload
             className="drop-shadow-[0_50px_80px_rgb(0_0_0/0.7)]"
             alt="Painel do Teto: faturamento de 2026 de R$ 60.710,50, selo Atenção, 89% do limite e ainda cabem R$ 6.789. Limite de R$ 67.500; com os 20% de tolerância, R$ 81.000."
           />
-        </motion.div>
-        <motion.p {...fadeUp(1.4)} className="mt-8 text-center text-xs text-mute-dark">
+        </div>
+        <p className="mt-8 text-center text-xs text-mute-dark">
           Tela real do app, com dados fictícios de demonstração.
-        </motion.p>
+        </p>
       </motion.div>
     </section>
   );

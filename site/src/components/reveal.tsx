@@ -1,19 +1,12 @@
-"use client";
-
-import { motion } from "motion/react";
-import { EASE } from "@/lib/motion";
-
-const TAGS = { div: motion.div, p: motion.p, h2: motion.h2, h3: motion.h3, li: motion.li, figure: motion.figure } as const;
+const TAGS = { div: "div", p: "p", h2: "h2", h3: "h3", li: "li", figure: "figure" } as const;
 
 /**
- * Entra uma vez, quando chega perto do meio da tela: sobe um pouco. Nunca começa invisível,
- * para que o texto apareça mesmo para quem lê a página sem rodar JavaScript (buscadores e IAs).
- * Com "reduzir movimento", o MotionConfig tira o deslocamento e deixa só o fundido.
+ * Bloco de conteúdo. Já vem visível e no lugar no HTML do servidor: sem opacidade nem deslocamento
+ * iniciais, para que buscadores e IAs que leem a página sem JavaScript vejam o mesmo que uma pessoa.
+ * O `delay` fica na assinatura para não mexer nas seções que o passam.
  */
 export function Reveal({
   as = "div",
-  delay = 0,
-  y = 24,
   className,
   children,
   id,
@@ -27,14 +20,7 @@ export function Reveal({
 }) {
   const Tag = TAGS[as];
   return (
-    <Tag
-      id={id}
-      className={className}
-      initial={{ y }}
-      whileInView={{ y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-      transition={{ duration: 0.95, delay, ease: EASE }}
-    >
+    <Tag id={id} className={className}>
       {children}
     </Tag>
   );
