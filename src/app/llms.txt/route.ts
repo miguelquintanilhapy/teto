@@ -1,6 +1,6 @@
 import { APP_URL } from "../sitemap";
 
-const SITE = "https://teto-site-miguel-4144.vercel.app/";
+const SITE = "https://tetobr-site.vercel.app/";
 const REPO = "https://github.com/miguelquintanilhapy/teto";
 
 /** Mapa do app em texto simples para agentes de IA (convenção llms.txt): o que é cada tela e o que dá para fazer. */

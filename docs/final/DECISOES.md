@@ -12,3 +12,4 @@
 - 10:57 | diferencial trocado de Pix + limite para "Posso aceitar esta venda?" (veredito do código + frase do Gemini com guarda de números + fallback); Pix vira reserva | Pix repete o que o Simular já faz, sem confirmação de pagamento e sem QR testável no palco com chave fictícia
 - 10:57 | ordem: polir os avaliadores até 11h15, envio 1, decidir a funcionalidade às 11h20, corte 12h15 | confirmado por Mateus
 - 11:40 | link do site no painel passa a ser https://teto-site-miguel-4144.vercel.app (projeto ligado ao GitHub, publica a cada merge); o teto-site-psi era um deploy manual de 14 dias atrás, fora do repositório; nome melhor depois | Devin penaliza link ao vivo diferente do código; canonical apontava para a versão velha
+- 11:59 | site passa a ser https://tetobr-site.vercel.app (mesmo projeto e deploy, nome sem o da conta) | nome padrão, mais claro para o júri e para os avaliadores

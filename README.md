@@ -19,7 +19,7 @@ Projeto do **Hack Brasil 2026**, trilha **Pagamentos & finanças**.
 | O que | Endereço | Código |
 |---|---|---|
 | **O app** (o Teto de verdade: painel, simulador, histórico, relatório) | https://tetobr.vercel.app | `src/` (Next.js, raiz do repositório) |
-| **O site de apresentação** (o que é, para quem, como usar, perguntas frequentes) | https://teto-site-miguel-4144.vercel.app | `site/` (projeto Next à parte; ver [site/README.md](site/README.md)) |
+| **O site de apresentação** (o que é, para quem, como usar, perguntas frequentes) | https://tetobr-site.vercel.app | `site/` (projeto Next à parte; ver [site/README.md](site/README.md)) |
 
 O site leva ao app com um clique, e o app leva ao site pelo link "Sobre o Teto" na aba Mais. Cada um é um projeto
 na Vercel, publicado a partir da `main` deste repositório. **Para rodar o app**, veja
