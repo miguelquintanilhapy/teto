@@ -15,7 +15,7 @@ substitui autenticação** quando houver dados reais.
 |---|---|---|
 | Ler lançamentos (`GET /api/transactions`, painel) | Sim | CPF/CNPJ da outra parte e a chave de acesso saem **mascarados** |
 | Enviar notas (gasta IA e storage) | Sim | 30 documentos novos a cada 10 min (`429`), cota diária global (`EXTRACTION_DAILY_QUOTA`), 4 MB por arquivo, tipo conferido pelos bytes |
-| Confirmar lançamentos | Sim | Valor até R$ 10 milhões, data até amanhã, corpo estrito, um lançamento por documento |
+| Confirmar lançamentos | Sim | Valor até R$ 10 milhões, data até amanhã, corpo estrito, um lançamento por documento, 30 pedidos por minuto por IP |
 | Cancelar ou corrigir lançamentos | Sim | Só valor, data e descrição; tudo no histórico (`transaction_events`) |
 | Editar o cadastro do MEI | **Não em produção** | `403 edit_disabled` por padrão; só o primeiro cadastro é livre. `ALLOW_PROFILE_EDIT=true` libera |
 | Disparar o cron de alertas | Não | `Authorization: Bearer <CRON_SECRET>`, comparação em tempo constante |
@@ -100,8 +100,10 @@ toques simultâneos em "Confirmar".
 ## O que ainda falta
 
 1. **Autenticação e vários MEIs.** Sem isto, tudo acima é mitigação. É o próximo passo para dados reais.
-2. **Rate limit por IP.** Hoje o teto de envios é global (por perfil). Um atacante consegue esgotar a janela
-   para todos por alguns minutos. A regra de rate limit da Vercel resolve sem código.
+2. **Rate limit por IP compartilhado.** As rotas que gravam lançamentos e perfil têm limite por IP (30 por minuto,
+   `src/server/http/rate-limit.ts`), mas em memória: cada instância serverless conta sozinha. O teto de envios de
+   notas segue global (por perfil), e um atacante consegue esgotar a janela para todos por alguns minutos. A regra
+   de rate limit da Vercel, ou um contador no banco, resolve de forma compartilhada.
 3. **CSP com nonce** (tira o `'unsafe-inline'` do script).
 4. **Leitura e gravação simultâneas.** Para o envio ser mais rápido, a IA lê (e consome a cota) ao mesmo tempo em
    que o arquivo é gravado no storage. Se a gravação falha depois da leitura, a cota daquela leitura se perde.
